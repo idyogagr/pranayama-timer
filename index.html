@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pranayama Breathing Timer — Free & Open Source | IDYoga</title>
+  <meta name="description" content="Free, open-source pranayama (yogic breathing) timer with 5 techniques, visual and audio guidance. Built by IDYoga, a Yoga Alliance certified school in Athens, Greece.">
+  <link rel="canonical" href="https://idyoga.gr/pranayama-2/">
+  <style>
+    body{margin:0; background:#FBFCFB; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#2c2c2a;}
+    .pg-head{text-align:center; padding:30px 20px 0;}
+    .pg-head a{color:#7B2D8E; text-decoration:none; font-weight:600; font-size:19px; letter-spacing:.5px;}
+    .pg-head .pg-tag{font-size:13px; color:#5f5e5a; margin-top:6px;}
+    .pg-foot{text-align:center; font-size:13px; color:#5f5e5a; padding:34px 20px 44px; line-height:1.8;}
+    .pg-foot a{color:#7B2D8E; text-decoration:none; font-weight:600;}
+  </style>
+</head>
+<body>
+  <div class="pg-head">
+    <a href="https://idyoga.gr/">IDYoga</a>
+    <div class="pg-tag">Δωρεάν εργαλείο πραναγιάμα · open source</div>
+  </div>
+
+  <div id="idy-pranayama">
+  <style>
+    #idy-pranayama{
+      --idy-teal:#1D9E75; --idy-teal-dark:#0F6E56; --idy-teal-light:#E1F5EE; --idy-teal-mid:#5DCAA5;
+      --idy-purple:#7B2D8E; --idy-purple-light:#F3E8F6;
+      --idy-text:#2c2c2a; --idy-muted:#5f5e5a; --idy-border:rgba(0,0,0,0.10);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      max-width:620px; margin:0 auto; padding:28px 20px; color:var(--idy-text);
+      box-sizing:border-box; text-align:center; line-height:1.6;
+    }
+    #idy-pranayama *{box-sizing:border-box;}
+    #idy-pranayama h1{font-size:24px; font-weight:600; margin:0 0 6px; color:var(--idy-text);}
+    #idy-pranayama .idy-sub{font-size:15px; color:var(--idy-muted); margin:0 0 24px;}
+    #idy-pranayama .idy-techs{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:26px;}
+    #idy-pranayama .idy-techs button{
+      font:inherit; font-size:13px; padding:7px 15px; border-radius:22px; cursor:pointer;
+      border:1px solid var(--idy-border); background:#fff; color:var(--idy-muted); transition:all .2s;
+    }
+    #idy-pranayama .idy-techs button:hover{border-color:var(--idy-teal-mid);}
+    #idy-pranayama .idy-techs button.on{background:var(--idy-teal); border-color:var(--idy-teal); color:#fff;}
+    #idy-pranayama .idy-stage{position:relative; width:240px; height:240px; margin:0 auto 18px; display:flex; align-items:center; justify-content:center;}
+    #idy-pranayama .idy-ring{position:absolute; inset:0; border-radius:50%; background:var(--idy-teal-light); border:1px solid var(--idy-teal-mid);}
+    #idy-pranayama .idy-circle{width:170px; height:170px; border-radius:50%; background:var(--idy-teal); transform:scale(.42); transition:transform .6s ease;}
+    #idy-pranayama .idy-phase{font-size:22px; font-weight:600; margin-bottom:4px; min-height:28px;}
+    #idy-pranayama .idy-meta{font-size:14px; color:var(--idy-muted); margin-bottom:22px;}
+    #idy-pranayama .idy-controls{display:flex; gap:10px; justify-content:center; align-items:center; margin-bottom:24px; flex-wrap:wrap;}
+    #idy-pranayama .idy-controls button{
+      font:inherit; cursor:pointer; border-radius:26px; border:1px solid var(--idy-border); background:#fff; color:var(--idy-text); transition:all .2s;
+    }
+    #idy-pranayama .idy-play{font-size:16px; font-weight:600; padding:11px 32px; background:var(--idy-teal); border-color:var(--idy-teal); color:#fff;}
+    #idy-pranayama .idy-play:hover{background:var(--idy-teal-dark); border-color:var(--idy-teal-dark);}
+    #idy-pranayama .idy-icon{width:42px; height:42px; padding:0; display:inline-flex; align-items:center; justify-content:center; font-size:18px;}
+    #idy-pranayama .idy-icon:hover{border-color:var(--idy-teal-mid);}
+    #idy-pranayama .idy-icon.on{background:var(--idy-teal-light); border-color:var(--idy-teal-mid); color:var(--idy-teal-dark);}
+    #idy-pranayama .idy-desc{background:var(--idy-teal-light); border-radius:14px; padding:16px 20px; text-align:left; margin-bottom:24px;}
+    #idy-pranayama .idy-desc h2{font-size:16px; font-weight:600; margin:0 0 6px; color:var(--idy-teal-dark);}
+    #idy-pranayama .idy-desc p{font-size:14px; color:var(--idy-text); margin:0;}
+    #idy-pranayama .idy-cta{background:var(--idy-purple-light); border-radius:14px; padding:20px; text-align:center;}
+    #idy-pranayama .idy-cta p{font-size:15px; margin:0 0 12px; color:var(--idy-text);}
+    #idy-pranayama .idy-cta a{display:inline-block; text-decoration:none; font-size:15px; font-weight:600; padding:11px 26px; border-radius:26px; background:var(--idy-purple); color:#fff; transition:opacity .2s;}
+    #idy-pranayama .idy-cta a:hover{opacity:.88;}
+    #idy-pranayama .idy-brand{margin-top:22px; font-size:12px; letter-spacing:.5px; color:var(--idy-muted);}
+    @media(max-width:480px){
+      #idy-pranayama .idy-stage{width:200px; height:200px;}
+      #idy-pranayama .idy-circle{width:145px; height:145px;}
+      #idy-pranayama h1{font-size:21px;}
+    }
+  </style>
+
+  <h1>Χρονομετρητής Πραναγιάμα</h1>
+  <p class="idy-sub">Καθοδηγούμενες τεχνικές αναπνοής για ηρεμία, εστίαση και ισορροπία</p>
+
+  <div class="idy-techs" id="idy-techs"></div>
+
+  <div class="idy-stage">
+    <div class="idy-ring"></div>
+    <div class="idy-circle" id="idy-circle"></div>
+  </div>
+
+  <div class="idy-phase" id="idy-phase">Έτοιμη/ος;</div>
+  <div class="idy-meta"><span id="idy-count">—</span> δευτ. · κύκλος <span id="idy-cycle">0</span></div>
+
+  <div class="idy-controls">
+    <button class="idy-play" id="idy-toggle">▶ Ξεκίνα</button>
+    <button class="idy-icon" id="idy-reset" aria-label="Επαναφορά" title="Επαναφορά">↺</button>
+    <button class="idy-icon on" id="idy-sound" aria-label="Ήχος" title="Ήχος on/off">♪</button>
+  </div>
+
+  <div class="idy-desc">
+    <h2 id="idy-desc-title">Box Breathing (Σάμα Βρίτι)</h2>
+    <p id="idy-desc-text"></p>
+  </div>
+
+  <div class="idy-cta">
+    <p>Θέλεις να μάθεις πραναγιάμα σωστά, με καθοδήγηση;</p>
+    <a href="https://idyoga.gr/pranayama-meditation-workshop/">Δες τα Εργαστήρια Πραναγιάμα της IDYoga</a>
+  </div>
+
+  <div class="idy-brand">IDYoga · Γιάννης Χρυσουλάκης (E-RYT 500)</div>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"Pranayama Breathing Timer — IDYoga",
+    "url":"https://idyoga.gr/pranayama-2/",
+    "applicationCategory":"HealthApplication",
+    "operatingSystem":"Web",
+    "inLanguage":"el",
+    "description":"Free interactive breathing timer with 5 pranayama techniques (box breathing, 4-7-8, coherent breathing, extended exhale, Nadi Shodhana) with visual and audio guidance.",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+    "provider":{"@type":"Organization","name":"IDYoga","url":"https://idyoga.gr/"}
+  }
+  </script>
+
+  <script>
+  (function(){
+    var TECH={
+      box:{label:'Box Breathing 4-4-4-4', title:'Box Breathing (Σάμα Βρίτι)',
+           desc:'Ίσοι χρόνοι σε εισπνοή, κράτημα, εκπνοή, κράτημα. Ηρεμεί το νευρικό σύστημα και βελτιώνει την εστίαση. Ιδανικό πριν από διαλογισμό ή σε στιγμές έντασης.',
+           phases:[['Εισπνοή',4,1.0],['Κράτα',4,1.0],['Εκπνοή',4,0.42],['Κράτα',4,0.42]]},
+      r478:{label:'4-7-8 Χαλάρωση', title:'Αναπνοή 4-7-8',
+           desc:'Εισπνοή 4, κράτημα 7, εκπνοή 8. Η εκτεταμένη εκπνοή ενεργοποιεί το παρασυμπαθητικό σύστημα — βοηθά στον ύπνο και στη μείωση του άγχους.',
+           phases:[['Εισπνοή',4,1.0],['Κράτα',7,1.0],['Εκπνοή',8,0.42]]},
+      coherent:{label:'Καρδιακή Συνοχή 5-5', title:'Καρδιακή Συνοχή',
+           desc:'Ίση εισπνοή και εκπνοή 5 δευτερολέπτων (~6 αναπνοές/λεπτό). Συγχρονίζει καρδιακό ρυθμό και αναπνοή, φέρνοντας ισορροπία και διαύγεια.',
+           phases:[['Εισπνοή',5,1.0],['Εκπνοή',5,0.42]]},
+      calm:{label:'Εκτεταμένη Εκπνοή 4-8', title:'Εκτεταμένη Εκπνοή',
+           desc:'Εισπνοή 4, εκπνοή 8. Η διπλάσια εκπνοή ενεργοποιεί έντονα τη χαλάρωση — χρήσιμη για ηρεμία και αποφόρτιση μετά από μια έντονη μέρα.',
+           phases:[['Εισπνοή',4,1.0],['Εκπνοή',8,0.42]]},
+      nadi:{label:'Νάντι Σόντανα', title:'Νάντι Σόντανα (Εναλλασσόμενη)',
+           desc:'Εναλλασσόμενη αναπνοή ρουθουνιών — εξισορροπεί τα δύο ημισφαίρια. Ακολούθησε τον ρυθμό κλείνοντας εναλλάξ το κάθε ρουθούνι με τον αντίχειρα και τον παράμεσο.',
+           phases:[['Εισπνοή αριστερά',4,1.0],['Κράτα',4,1.0],['Εκπνοή δεξιά',4,0.42],['Εισπνοή δεξιά',4,1.0],['Κράτα',4,1.0],['Εκπνοή αριστερά',4,0.42]]}
+    };
+    var order=['box','r478','coherent','calm','nadi'];
+    var cur='box', running=false, pi=0, remaining=0, cycles=0, timer=null, sound=true, actx=null;
+
+    var techWrap=document.getElementById('idy-techs');
+    var circle=document.getElementById('idy-circle');
+    var phaseEl=document.getElementById('idy-phase');
+    var countEl=document.getElementById('idy-count');
+    var cycleEl=document.getElementById('idy-cycle');
+    var toggle=document.getElementById('idy-toggle');
+    var resetBtn=document.getElementById('idy-reset');
+    var soundBtn=document.getElementById('idy-sound');
+    var descTitle=document.getElementById('idy-desc-title');
+    var descText=document.getElementById('idy-desc-text');
+
+    order.forEach(function(k){
+      var b=document.createElement('button');
+      b.textContent=TECH[k].label; b.dataset.k=k;
+      if(k===cur) b.className='on';
+      b.onclick=function(){ cur=k; render(); reset(); };
+      techWrap.appendChild(b);
+    });
+
+    function render(){
+      techWrap.querySelectorAll('button').forEach(function(b){ b.className = b.dataset.k===cur?'on':''; });
+      descTitle.textContent=TECH[cur].title;
+      descText.textContent=TECH[cur].desc;
+    }
+
+    function beep(freq){
+      if(!sound) return;
+      try{
+        if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+        var o=actx.createOscillator(), g=actx.createGain();
+        o.type='sine'; o.frequency.value=freq;
+        o.connect(g); g.connect(actx.destination);
+        var t=actx.currentTime;
+        g.gain.setValueAtTime(0,t);
+        g.gain.linearRampToValueAtTime(0.18,t+0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+0.7);
+        o.start(t); o.stop(t+0.72);
+      }catch(e){}
+    }
+
+    function reset(){
+      running=false; clearInterval(timer); pi=0; cycles=0;
+      circle.style.transition='transform .6s ease'; circle.style.transform='scale(.42)';
+      phaseEl.textContent='Έτοιμη/ος;'; countEl.textContent='—'; cycleEl.textContent='0';
+      toggle.textContent='▶ Ξεκίνα';
+    }
+
+    function startPhase(){
+      var ph=TECH[cur].phases[pi];
+      phaseEl.textContent=ph[0]; remaining=ph[1]; countEl.textContent=remaining;
+      circle.style.transition='transform '+ph[1]+'s ease-in-out';
+      circle.style.transform='scale('+ph[2]+')';
+      beep(ph[2]>0.7?528:396);
+    }
+
+    function tick(){
+      remaining--;
+      if(remaining<=0){
+        pi++;
+        if(pi>=TECH[cur].phases.length){ pi=0; cycles++; cycleEl.textContent=cycles; }
+        startPhase();
+      } else { countEl.textContent=remaining; }
+    }
+
+    toggle.onclick=function(){
+      if(running){
+        running=false; clearInterval(timer); toggle.textContent='▶ Συνέχισε';
+      } else {
+        running=true; toggle.textContent='❚❚ Παύση';
+        if(actx && actx.state==='suspended') actx.resume();
+        startPhase(); timer=setInterval(tick,1000);
+      }
+    };
+    resetBtn.onclick=reset;
+    soundBtn.onclick=function(){ sound=!sound; soundBtn.className='idy-icon'+(sound?' on':''); };
+
+    render();
+  })();
+  </script>
+  </div>
+
+  <div class="pg-foot">
+    Φτιαγμένο από την <a href="https://idyoga.gr/">IDYoga</a> — πιστοποιημένη σχολή γιόγκα (Yoga Alliance RYS 200 &amp; 300), Ελληνικό, Αθήνα.<br>
+    Open source · MIT License · <a href="https://idyoga.gr/pranayama-2/">Μάθε για την πραναγιάμα</a>
+  </div>
+</body>
+</html>
